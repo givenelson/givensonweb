@@ -1,0 +1,71 @@
+backend:
+  name: github
+  repo: formilgivenelson01/givensonweb
+  branch: main
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+  # Si usas Decap OAuth propio, cambia base_url por tu servidor OAuth
+  # Para empezar rapido: usa https://decap-oauth.herokuapp.com o tu propio OAuth
+  # Alternativa sin backend propio: cambia name a test-repo para probar en local
+
+local_backend: true
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+site_url: https://givensonweb.cl
+display_url: https://givensonweb.cl
+logo_url: https://givensonweb.cl/logo.png
+
+collections:
+  - name: "site"
+    label: "Contenido del Sitio"
+    files:
+      - name: "general"
+        label: "Datos Generales"
+        file: "content/site.json"
+        fields:
+          - {label: "Nombre del sitio", name: "site_name", widget: "string", default: "Givensonweb"}
+          - {label: "Eslogan", name: "slogan", widget: "string", default: "Diseño Web en Chillán"}
+          - {label: "Título Hero", name: "hero_title", widget: "string", default: "Diseño Web que Vende"}
+          - {label: "Subtítulo Hero", name: "hero_subtitle", widget: "text", default: "Creamos páginas web rápidas, modernas y que convierten visitas en clientes."}
+          - {label: "WhatsApp", name: "whatsapp", widget: "string", default: "+56944967589"}
+          - {label: "Instagram", name: "instagram", widget: "string", default: "https://www.instagram.com/givensonwebcl"}
+          - {label: "Facebook", name: "facebook", widget: "string", default: "https://www.facebook.com/share/1cva4xfjTe/"}
+          - {label: "LinkedIn", name: "linkedin", widget: "string", default: "https://www.linkedin.com/in/givenelson-formil-6285221a4/"}
+          - {label: "Email", name: "email", widget: "string", default: "formilgivenelson01@gmail.com"}
+          - {label: "Color principal", name: "primary_color", widget: "color", default: "#2563eb"}
+          - {label: "Color header", name: "header_color", widget: "color", default: "#dbeafe"}
+
+  - name: "servicios"
+    label: "Servicios"
+    folder: "content/servicios"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Nombre", name: "title", widget: "string"}
+      - {label: "Descripción", name: "description", widget: "text"}
+      - {label: "Precio", name: "price", widget: "string"}
+      - {label: "Icono", name: "icon", widget: "string", default: "🌐"}
+      - {label: "Destacado", name: "featured", widget: "boolean", default: false}
+
+  - name: "precios"
+    label: "Planes / Precios"
+    folder: "content/precios"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Nombre del plan", name: "title", widget: "string"}
+      - {label: "Precio", name: "price", widget: "string"}
+      - {label: "Características", name: "features", widget: "list", field: {label: "Característica", name: "feature", widget: "string"}}
+      - {label: "Destacado", name: "featured", widget: "boolean", default: false}
+
+  - name: "portafolio"
+    label: "Portafolio"
+    folder: "content/portafolio"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Título", name: "title", widget: "string"}
+      - {label: "Categoría", name: "category", widget: "string"}
+      - {label: "Descripción", name: "description", widget: "text"}
+      - {label: "Imagen", name: "image", widget: "image", required: false}
